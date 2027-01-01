@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konfirmasi Usia</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #10251d;
+  background-image:
+    radial-gradient(circle at 50% 40%, #1b3b2e 0%, #10251d 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 380px;
+  background: #f8f5eb;
+  border-radius: 12px;
+  padding: 30px 22px;
+  color: #193c2e;
+  box-shadow: 0 15px 50px #0005;
+  animation: muncul .5s ease;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 17px;
+  height: 17px;
+  accent-color: #20b887;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 30px;
+  background: #194332;
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+button:not(:disabled):active {
+  transform: scale(.97);
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 17px;
+  color: #193c2e;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Konfirmasi usia</h2>
+
+  <label class="check">
+    <input type="checkbox" id="usia">
+    Saya berusia 18 tahun atau lebih
+  </label>
+
+  <button id="lanjut" disabled onclick="masuk()">
+    Lanjutkan →
+  </button>
+
+  <a href="javascript:history.back()" class="back">
+    Kembali
+  </a>
+</div>
+
+<script>
+const checkbox = document.getElementById("usia");
+const tombol = document.getElementById("lanjut");
+
+checkbox.addEventListener("change", function() {
+  tombol.disabled = !this.checked;
+});
+
+function masuk() {
+  if (checkbox.checked) {
+    window.location.href = "https://mez.ink/mimaru";
+  }
+}
+</script>
+
+</body>
+</html>
