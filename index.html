@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Konfirmasi Usia</title>
+<title>Welcome</title>
 
 <style>
 * {
@@ -16,29 +16,88 @@
 body {
   min-height: 100vh;
   background: #10251d;
-  background-image:
-    radial-gradient(circle at 50% 40%, #1b3b2e 0%, #10251d 65%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background-image: radial-gradient(circle, #244b39, #10251d 75%);
   font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 20px;
+  color: white;
 }
 
 .container {
   width: 100%;
-  max-width: 380px;
-  background: #f8f5eb;
-  border-radius: 12px;
-  padding: 30px 22px;
-  color: #193c2e;
-  box-shadow: 0 15px 50px #0005;
-  animation: muncul .5s ease;
+  max-width: 400px;
+  text-align: center;
+  animation: show .6s ease;
 }
 
-h2 {
+.logo {
   font-family: Georgia, serif;
   font-size: 25px;
+  letter-spacing: 3px;
+  margin-bottom: 65px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  line-height: 1.2;
+  font-weight: normal;
+  margin-bottom: 18px;
+}
+
+.desc {
+  color: #c1cfc5;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border-radius: 30px;
+  border: 1px solid #d9e4d9;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 13px;
+}
+
+.primary {
+  background: #f4f1e7;
+  color: #193c2e;
+}
+
+.secondary {
+  background: transparent;
+  color: white;
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.footer {
+  color: #9aafa1;
+  font-size: 11px;
+  margin-top: 40px;
+}
+
+.age-box {
+  display: none;
+  background: #f8f5eb;
+  color: #193c2e;
+  padding: 32px 24px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.age-box h2 {
+  font-family: Georgia, serif;
+  font-size: 27px;
   font-weight: normal;
   margin-bottom: 25px;
 }
@@ -48,17 +107,17 @@ h2 {
   align-items: center;
   gap: 10px;
   font-size: 13px;
-  margin-bottom: 24px;
+  margin-bottom: 25px;
   cursor: pointer;
 }
 
 .check input {
-  width: 17px;
-  height: 17px;
-  accent-color: #20b887;
+  width: 18px;
+  height: 18px;
+  accent-color: #194332;
 }
 
-button {
+.age-box button {
   width: 100%;
   padding: 15px;
   border: none;
@@ -66,30 +125,24 @@ button {
   background: #194332;
   color: white;
   font-weight: bold;
-  font-size: 13px;
   cursor: pointer;
-  transition: .2s;
 }
 
-button:disabled {
-  opacity: .45;
+.age-box button:disabled {
+  opacity: .4;
   cursor: not-allowed;
-}
-
-button:not(:disabled):active {
-  transform: scale(.97);
 }
 
 .back {
   display: block;
   text-align: center;
-  margin-top: 17px;
+  margin-top: 18px;
   color: #193c2e;
   font-size: 13px;
-  text-decoration: none;
+  cursor: pointer;
 }
 
-@keyframes muncul {
+@keyframes show {
   from {
     opacity: 0;
     transform: translateY(15px);
@@ -104,11 +157,37 @@ button:not(:disabled):active {
 
 <body>
 
-<div class="container">
+<div class="container" id="home">
+
+  <div class="logo">WELCOME</div>
+
+  <h1>Bangun Pengalaman yang Hebat.</h1>
+
+  <p class="desc">
+    Temukan pengalaman baru dan nikmati
+    perjalanan yang lebih menyenangkan bersama kami.
+  </p>
+
+  <button class="btn primary" onclick="usia()">
+    Daftar Sekarang
+  </button>
+
+  <button class="btn secondary" onclick="usia()">
+    Login
+  </button>
+
+  <div class="footer">
+    Selamat datang dan nikmati pengalamanmu.
+  </div>
+
+</div>
+
+<div class="container age-box" id="age">
+
   <h2>Konfirmasi usia</h2>
 
   <label class="check">
-    <input type="checkbox" id="usia">
+    <input type="checkbox" id="check">
     Saya berusia 18 tahun atau lebih
   </label>
 
@@ -116,21 +195,36 @@ button:not(:disabled):active {
     Lanjutkan →
   </button>
 
-  <a href="javascript:history.back()" class="back">
-    Kembali
-  </a>
+  <span class="back" onclick="kembali()">
+    ← Kembali
+  </span>
+
 </div>
 
 <script>
-const checkbox = document.getElementById("usia");
-const tombol = document.getElementById("lanjut");
+const home = document.getElementById("home");
+const age = document.getElementById("age");
+const check = document.getElementById("check");
+const lanjut = document.getElementById("lanjut");
 
-checkbox.addEventListener("change", function() {
-  tombol.disabled = !this.checked;
+function usia() {
+  home.style.display = "none";
+  age.style.display = "block";
+}
+
+function kembali() {
+  age.style.display = "none";
+  home.style.display = "block";
+  check.checked = false;
+  lanjut.disabled = true;
+}
+
+check.addEventListener("change", () => {
+  lanjut.disabled = !check.checked;
 });
 
 function masuk() {
-  if (checkbox.checked) {
+  if (check.checked) {
     window.location.href = "https://mez.ink/mimaru";
   }
 }
